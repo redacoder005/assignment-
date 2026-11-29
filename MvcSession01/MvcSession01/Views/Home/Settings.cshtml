@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Settings";
+    string conn = ViewBag.ConnectionString as string ?? "";
+}
+<h1>Environment &amp; configuration</h1>
+<table>
+    <tr><th>Key</th><th>Value</th></tr>
+    <tr><td>ASPNETCORE_ENVIRONMENT</td><td>@ViewBag.Environment</td></tr>
+    <tr><td>IsDevelopment()</td><td>@ViewBag.IsDevelopment</td></tr>
+    <tr><td>ConnectionStrings:Default</td><td>@(conn.Length == 0 ? "(empty)" : conn)</td></tr>
+    <tr><td>Logging:LogLevel:Default</td><td>@ViewBag.LogLevel</td></tr>
+</table>
+<p>
+    Development shows <code>Information</code> because <code>appsettings.Development.json</code> overrides
+    <code>appsettings.json</code> (<code>Warning</code>). Run with <code>dotnet run --no-launch-profile</code>
+    to see the base values. Environment not set =&gt; Production.
+</p>

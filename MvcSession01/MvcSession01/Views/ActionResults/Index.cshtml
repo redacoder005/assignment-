@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Action Results";
+}
+<h1>Action Results</h1>
+<table>
+    <tr><th>Helper method</th><th>Result type</th><th>Try it</th></tr>
+    <tr><td><code>View(model)</code></td><td>ViewResult</td><td><a asp-action="Page">/ActionResults/Page</a></td></tr>
+    <tr><td><code>PartialView()</code></td><td>PartialViewResult</td><td><a asp-action="Partial">/ActionResults/Partial</a></td></tr>
+    <tr><td><code>Content("text")</code></td><td>ContentResult</td><td><a asp-action="Text">/ActionResults/Text</a></td></tr>
+    <tr><td><code>Json(obj)</code></td><td>JsonResult</td><td><a asp-action="JsonData">/ActionResults/JsonData</a></td></tr>
+    <tr><td><code>RedirectToAction("Index")</code></td><td>RedirectToActionResult</td><td><a asp-action="ToIndex">/ActionResults/ToIndex</a></td></tr>
+    <tr><td><code>Redirect(url)</code></td><td>RedirectResult</td><td><a asp-action="ToExternal">/ActionResults/ToExternal</a></td></tr>
+    <tr><td><code>NotFound()</code></td><td>404</td><td><a asp-action="NotFoundDemo">/ActionResults/NotFoundDemo</a></td></tr>
+    <tr><td><code>BadRequest()</code></td><td>400</td><td><a asp-action="BadRequestDemo">/ActionResults/BadRequestDemo</a></td></tr>
+    <tr><td><code>Ok()</code></td><td>200</td><td><a asp-action="OkDemo">/ActionResults/OkDemo</a></td></tr>
+    <tr><td><code>StatusCode(418)</code></td><td>StatusCodeResult</td><td><a asp-action="Teapot">/ActionResults/Teapot</a></td></tr>
+    <tr><td><code>File(bytes, type, name)</code></td><td>FileResult</td><td><a asp-action="Download">/ActionResults/Download</a></td></tr>
+    <tr><td><code>JsonResult GetProduct()</code></td><td>specific type</td><td><a asp-action="GetProduct">/ActionResults/GetProduct</a></td></tr>
+    <tr><td><code>IActionResult Product(id)</code></td><td>conditional</td><td><a href="/ActionResults/Product/7">7</a> | <a href="/ActionResults/Product/42">42</a> | <a href="/ActionResults/Product/200">200</a></td></tr>
+</table>

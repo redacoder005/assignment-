@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Route.MvcSession01</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header>
+        <img src="/images/logo.png" alt="logo" />
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Home" asp-action="About">About</a>
+            <a asp-controller="Home" asp-action="Settings">Settings</a>
+            <a asp-controller="Products" asp-action="Index">Products</a>
+            <a asp-controller="ActionResults" asp-action="Index">Action Results</a>
+        </nav>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    <script src="/js/site.js"></script>
+</body>
+</html>

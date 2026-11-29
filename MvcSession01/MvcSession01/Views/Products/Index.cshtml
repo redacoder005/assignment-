@@ -1,0 +1,18 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Products";
+}
+<h1>Products</h1>
+<p><a asp-action="Create">Add product</a></p>
+<table>
+    <tr><th>Id</th><th>Name</th><th>Price</th><th></th></tr>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Id</td>
+            <td>@p.Name</td>
+            <td>@p.Price</td>
+            <td><a asp-action="Details" asp-route-id="@p.Id">Details</a></td>
+        </tr>
+    }
+</table>

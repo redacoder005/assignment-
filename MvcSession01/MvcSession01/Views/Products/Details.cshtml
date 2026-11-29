@@ -1,0 +1,7 @@
+@model Product
+@{
+    ViewData["Title"] = "Details";
+}
+<h1>@Model.Name</h1>
+<p>Id: @Model.Id<br />Price: @Model.Price</p>
+<a asp-action="Index">Back</a>

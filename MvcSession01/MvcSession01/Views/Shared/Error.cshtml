@@ -1,0 +1,7 @@
+@{
+    ViewData["Title"] = "Error";
+    var requestId = System.Diagnostics.Activity.Current?.Id ?? Context.TraceIdentifier;
+}
+<h1>Something went wrong</h1>
+<p>Handled by <code>app.UseExceptionHandler("/Home/Error")</code>.</p>
+<p>Request ID: <code>@requestId</code></p>
