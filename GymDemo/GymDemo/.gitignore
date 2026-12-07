@@ -1,0 +1,4 @@
+bin/
+obj/
+gym.db
+.vs/

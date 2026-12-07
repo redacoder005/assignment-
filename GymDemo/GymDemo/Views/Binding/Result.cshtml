@@ -1,0 +1,66 @@
+@model BindingResultViewModel
+@{
+    ViewData["Title"] = "Binding · Result";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Binding result</h1>
+        <p class="page-sub"><code>@Model.Title</code></p>
+    </div>
+    <div class="page-actions">
+        <a class="btn-r btn-outline-r" asp-action="Index"><i class="bi bi-arrow-left"></i> Back</a>
+    </div>
+</div>
+
+<div class="card-r" style="margin-bottom:20px">
+    <div class="table-wrap">
+        <table class="table-r">
+            <thead>
+                <tr><th>Source</th><th>Parameter</th><th>Value received</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="3"><strong>Request:</strong> <code>@Model.Request</code></td>
+                </tr>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr>
+                        <td>@row.Source</td>
+                        <td><code>@row.Name</code></td>
+                        <td>@row.Value</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card-r card-pad">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <strong>ModelState.IsValid</strong>
+        @if (Model.IsValid)
+        {
+            <span class="badge-r badge-ok">true</span>
+        }
+        else
+        {
+            <span class="badge-r badge-warn">false</span>
+        }
+    </div>
+
+    @if (Model.Errors.Count > 0)
+    {
+        <ul style="margin:0;padding-left:20px">
+            @foreach (var error in Model.Errors)
+            {
+                <li>@error</li>
+            }
+        </ul>
+        <p class="muted" style="margin:10px 0 0">Conversion failed → the parameter kept its default value (0) and the error was added to ModelState.</p>
+    }
+    else
+    {
+        <p class="muted" style="margin:0">Every value was found and converted successfully.</p>
+    }
+</div>

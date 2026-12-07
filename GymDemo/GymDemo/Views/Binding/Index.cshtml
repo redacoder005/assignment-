@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Model Binding";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Model Binding</h1>
+        <p class="page-sub">Click an example, then open <code>BindingController</code> to see how the parameters were filled</p>
+    </div>
+</div>
+
+<div class="grid-cards">
+
+    <div class="card-r plan-card">
+        <h2 class="plan-name">1 · Route + Query</h2>
+        <p class="plan-desc"><code>Details(int id, string sort)</code> — default search: form → route → query. Matched by name, case-insensitive.</p>
+        <div class="card-foot">
+            <a class="btn-r btn-outline-r btn-sm-r" href="/Binding/Details/5?sort=name">/Details/5?sort=name</a>
+        </div>
+    </div>
+
+    <div class="card-r plan-card">
+        <h2 class="plan-name">2 · Failed conversion</h2>
+        <p class="plan-desc">The route value <code>abc</code> can't become an <code>int</code> → <code>id = 0</code> and an error lands in <code>ModelState</code>.</p>
+        <div class="card-foot">
+            <a class="btn-r btn-soft-danger btn-sm-r" href="/Binding/Details/abc">/Details/abc</a>
+        </div>
+    </div>
+
+    <div class="card-r plan-card">
+        <h2 class="plan-name">3 · Choosing the source</h2>
+        <p class="plan-desc"><code>[FromRoute]</code>, <code>[FromQuery]</code>, <code>[FromHeader]</code> and <code>[FromServices]</code> in one action.</p>
+        <div class="card-foot">
+            <a class="btn-r btn-outline-r btn-sm-r" href="/Binding/Sources/7?sort=price">/Sources/7?sort=price</a>
+        </div>
+    </div>
+
+    <div class="card-r plan-card">
+        <h2 class="plan-name">4 · Complex type</h2>
+        <p class="plan-desc">A posted form fills a <code>PersonInput</code> object, including a <code>List&lt;string&gt;</code>. Try <code>age = abc</code>.</p>
+        <div class="card-foot">
+            <a class="btn-r btn-primary-r btn-sm-r" asp-action="Form">Open the form</a>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Binding · Form";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Complex type binding</h1>
+        <p class="page-sub">Each input's <code>name</code> must match a property of <code>PersonInput</code></p>
+    </div>
+</div>
+
+<form asp-action="Form" method="post" class="card-r form-card">
+    <div class="form-section">
+        <div class="form-grid">
+            <div class="field">
+                <label for="Name">Name</label>
+                <input class="input-r" id="Name" name="Name" value="Omar" />
+            </div>
+            <div class="field">
+                @* Type is "text" on purpose so you can type abc and watch the conversion fail *@
+                <label for="Age">Age (try: abc)</label>
+                <input class="input-r" id="Age" name="Age" value="25" />
+            </div>
+            <div class="field full">
+                <label>Interests (same <code>name="Interests"</code> → List&lt;string&gt;)</label>
+                <div style="display:flex;gap:18px;flex-wrap:wrap">
+                    <label><input type="checkbox" name="Interests" value="Cardio" /> Cardio</label>
+                    <label><input type="checkbox" name="Interests" value="Weights" /> Weights</label>
+                    <label><input type="checkbox" name="Interests" value="Yoga" /> Yoga</label>
+                    <label><input type="checkbox" name="Interests" value="Boxing" /> Boxing</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-section form-actions">
+        <button type="submit" class="btn-r btn-primary-r">Submit</button>
+    </div>
+</form>

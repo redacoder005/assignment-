@@ -1,0 +1,44 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub">Numbers below come from the database through the controller</p>
+    </div>
+</div>
+
+<div class="kpi-grid">
+    <div class="card-r kpi">
+        <div class="kpi-icon"><i class="bi bi-tags"></i></div>
+        <div>
+            <div class="kpi-value">@Model.PlansCount</div>
+            <div class="kpi-label">Plans (@Model.ActivePlansCount active)</div>
+        </div>
+    </div>
+    <div class="card-r kpi">
+        <div class="kpi-icon ok"><i class="bi bi-people"></i></div>
+        <div>
+            <div class="kpi-value">@Model.MembersCount</div>
+            <div class="kpi-label">Members</div>
+        </div>
+    </div>
+    <div class="card-r kpi">
+        <div class="kpi-icon info"><i class="bi bi-card-checklist"></i></div>
+        <div>
+            <div class="kpi-value">@Model.MembershipsCount</div>
+            <div class="kpi-label">Memberships</div>
+        </div>
+    </div>
+</div>
+
+<div class="callout">
+    <i class="bi bi-lightbulb"></i>
+    <div>
+        Notice that this page has <strong>no sidebar or topbar markup</strong> — it all comes from
+        <code>Views/Shared/_Layout.cshtml</code>. <code>_ViewStart.cshtml</code> chooses the layout and
+        <code>_ViewImports.cshtml</code> provides the <code>@@using</code> and tag helpers.
+    </div>
+</div>
