@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GymManagement.Data.Configurations;
 
-// Fluent API  >  Data Annotations  >  Conventions
+
 public class PlanConfiguration : IEntityTypeConfiguration<Plan>
 {
     public void Configure(EntityTypeBuilder<Plan> builder)
@@ -15,7 +15,7 @@ public class PlanConfiguration : IEntityTypeConfiguration<Plan>
         builder.Property(p => p.Description).IsRequired().HasMaxLength(500);
         builder.Property(p => p.Price).HasPrecision(10, 2);
 
-        // Seed data (the 4 plans from the screenshot)
+       
         var created = new DateTime(2026, 11, 1);
         builder.HasData(
             new Plan { Id = 1, Name = "Basic Plan",    Price = 300,  DurationDays = 30,  IsActive = true,  CreatedAt = created, Description = "Access to gym equipment during staffed hours" },
