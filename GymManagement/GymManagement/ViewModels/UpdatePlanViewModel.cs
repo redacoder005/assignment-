@@ -2,11 +2,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace GymManagement.ViewModels;
 
-// ViewModel = the shape of the SCREEN (not of the table).
-// It has ONLY what the form needs, so a hacker can't "overpost" Name, IsActive, CreatedAt...
+
 public class UpdatePlanViewModel
 {
-    // Display only (the input is readonly) - it is NOT copied back to the entity.
+    
     public string? PlanName { get; set; }
 
     [Required(ErrorMessage = "Description is required")]
