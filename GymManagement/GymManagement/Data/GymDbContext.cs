@@ -5,8 +5,7 @@ namespace GymManagement.Data;
 
 public class GymDbContext : DbContext
 {
-    // The DI container builds the options (connection string, provider) and passes them in.
-    // That is why there is NO OnConfiguring with a hard-coded connection string anymore.
+    
     public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
     {
     }
@@ -15,7 +14,7 @@ public class GymDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // Picks up every IEntityTypeConfiguration<T> class (PlanConfiguration, ...)
+        
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(GymDbContext).Assembly);
     }
 }
